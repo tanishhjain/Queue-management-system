@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-display antialiased;
+  }
+
+  ::selection {
+    @apply bg-amber-soft text-ink;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #3452e1;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .led-badge {
+    @apply inline-flex items-center justify-center rounded-lg bg-panel px-3 py-1.5 font-mono font-semibold tracking-wider text-amber;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-primary {
+    @apply btn bg-action text-white hover:bg-action-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-white text-ink hover:bg-paper;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-red-600;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-white text-ink transition-colors hover:bg-paper disabled:cursor-not-allowed disabled:opacity-30;
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-white p-6 shadow-[0_1px_2px_rgba(20,20,20,0.04)];
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-action focus:outline-none;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+}
